@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Carousel</title>
+    <style>
+        body {
+        background-color: lightblue;
+        }
+
+        h1{
+        text-align: center;
+        text-decoration: underline;
+        text-transform: capitalize;
+        }
+.carousel-container{
+    display: flex;
+   justify-content: center;
+   align-items: center;
+   height: 300px; 
+}
+
+.myslides {
+display: none;
+max-height: 100%; 
+max-width: 100%;
+}
+.myslides{
+height: 500px;
+width:100%;
+}
+
+img{
+    width: 200px;
+
+}
+ 
+    </style>
+
+</head>
+<body>
+    <h1>My Favorite Places!</h1>
+
+    <div class="carousel-container">
+<img class="myslides" scr=" pic.jpg" height="300" width="300" alt="Slider 1">
+<img class="myslides" scr=" pic1.jpg" height="300" width="300" alt="Slider 2">
+<img class="myslides" scr=" pic3.jpg" height="300" width="300" alt="Slider 3">
+    </div>
+
+
+   <script>
+
+var myIndex = 0;
+
+carousel();
+
+function carousel() {
+
+var i;
+
+var x = document.getElementsByClassName("mySlides");
+
+for (i = 0; i < x.length; i++) {
+
+x[i].style.display = "none";
+
+}
+
+myIndex++;
+
+if (myIndex > x.length) {
+    myIndex = 1
+}
+
+x[myIndex-1].style.display = "block";
+
+setTimeout(carousel, 3000);
+
+}
+
+carousel(); 
+
+</script>
+</body>
+</html>
